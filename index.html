@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cimbálová muzika Smetanka, z. s.</title>
-  <meta name="description" content="Cimbálová muzika Smetanka z Brna. Věnujeme se folkloru Česka, Slovenska i Balkánu. Kontakt pro vystoupení a oficiální údaje spolku.">
+  <meta name="description" content="Cimbálová muzika Smetanka z Brna. Věnujeme se folkloru Česka, Slovenska i Balkánu. CD Cifrotoulky, kontakt pro vystoupení a oficiální údaje spolku.">
   <meta name="theme-color" content="#1B2E67">
   <link rel="canonical" href="https://cmsmetanka.cz/">
 
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://cmsmetanka.cz/">
   <meta property="og:site_name" content="Cimbálová muzika Smetanka, z. s.">
   <meta property="og:title" content="Cimbálová muzika Smetanka, z. s.">
-  <meta property="og:description" content="Cimbálová muzika Smetanka z Brna. Věnujeme se folkloru Česka, Slovenska i Balkánu. Kontakt pro vystoupení a oficiální údaje spolku.">
+  <meta property="og:description" content="Cimbálová muzika Smetanka z Brna. Věnujeme se folkloru Česka, Slovenska i Balkánu. CD Cifrotoulky, kontakt pro vystoupení a oficiální údaje spolku.">
   <meta property="og:image" content="https://cmsmetanka.cz/favicon.png">
   <meta property="og:image:alt" content="Logo Cimbálové muziky Smetanka">
   <meta name="twitter:card" content="summary">
@@ -125,6 +125,41 @@
       font-style: normal;
     }
 
+    /* ====== KARTA CD CIFROTOULKY ====== */
+    .cd-card {
+      background: var(--notice-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .cd-card p {
+      margin-bottom: 1.15rem;
+    }
+
+    .cd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.35rem;
+      background: var(--main-color);
+      color: #fff;
+      border: 1.5px solid var(--main-color);
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .cd-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
     /* ====== TLAČÍTKA NA SOCIÁLNÍ SÍTĚ ====== */
     .social-links {
       display: flex;
@@ -155,13 +190,6 @@
       flex-shrink: 0;
     }
 
-    .social-btn:hover {
-      background: var(--main-color);
-      color: #fff;
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
     .contact-secondary {
       border-top: 1px solid var(--border-color);
       max-width: 420px;
@@ -184,8 +212,36 @@
       overflow-wrap: anywhere;
     }
 
-    a:hover {
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .cd-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+
+      .social-btn:hover {
+        background: var(--main-color);
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+    }
+
+    .cd-btn:active {
+      opacity: 0.82;
+      text-decoration: none;
+      transform: translateY(0);
+    }
+
+    .social-btn:active {
+      background: var(--main-color);
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(0);
     }
 
     a:focus-visible {
@@ -194,7 +250,8 @@
       border-radius: 3px;
     }
 
-    .social-btn:focus-visible {
+    .social-btn:focus-visible,
+    .cd-btn:focus-visible {
       border-radius: 999px;
     }
 
@@ -226,6 +283,10 @@
         margin: 1.25rem auto;
         padding: 1.75rem 1.25rem;
       }
+
+      .cd-card {
+        padding: 1.25rem 1rem;
+      }
     }
   </style>
 </head>
@@ -245,6 +306,21 @@
       <h2>O&nbsp;nás</h2>
       <p>Jsme cimbálka z&nbsp;Brna, ale věnujeme se folkloru napříč regiony jak Česka, tak sousedního Slovenska a&nbsp;také Balkánu. Hrajeme spolu přes 10&nbsp;let a&nbsp;máme za&nbsp;sebou spoustu úspěšných soutěží a&nbsp;přehlídek. Od&nbsp;léta 2024 doprovázíme TS&nbsp;Hradišťan.</p>
       <p>Rádi Vám zahrajeme! <span aria-hidden="true">😊</span></p>
+    </section>
+
+    <section id="cd">
+      <h2>CD&nbsp;Cifrotoulky</h2>
+      <div class="cd-card">
+        <p>Vydali jsme vlastní album <strong>Cifrotoulky</strong> a&nbsp;připravili pro něj samostatnou stránku, kde máte všechno hezky pohromadě. Najdete tam kompletní booklet, všechny písničky i&nbsp;odkazy na&nbsp;Spotify a&nbsp;další poslechové platformy&nbsp;– stačí kliknout a&nbsp;zaposlouchat se.</p>
+        <a class="cd-btn" href="https://cifrotoulky.cz/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <path d="M12 6.5a5.5 5.5 0 0 1 4.76 2.75"></path>
+          </svg>
+          Přejít na&nbsp;cifrotoulky.cz
+        </a>
+      </div>
     </section>
 
     <section id="site">
