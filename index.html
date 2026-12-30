@@ -2,8 +2,22 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cimbálová muzika Smetanka, z. s.</title>
+  <meta name="description" content="Cimbálová muzika Smetanka z Brna. Věnujeme se folkloru Česka, Slovenska i Balkánu. Kontakt pro vystoupení a oficiální údaje spolku.">
+  <meta name="theme-color" content="#1B2E67">
+  <link rel="canonical" href="https://cmsmetanka.cz/">
+
+  <!-- Náhled při sdílení odkazu (Messenger, WhatsApp, Facebook apod.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:url" content="https://cmsmetanka.cz/">
+  <meta property="og:site_name" content="Cimbálová muzika Smetanka, z. s.">
+  <meta property="og:title" content="Cimbálová muzika Smetanka, z. s.">
+  <meta property="og:description" content="Cimbálová muzika Smetanka z Brna. Věnujeme se folkloru Česka, Slovenska i Balkánu. Kontakt pro vystoupení a oficiální údaje spolku.">
+  <meta property="og:image" content="https://cmsmetanka.cz/favicon.png">
+  <meta property="og:image:alt" content="Logo Cimbálové muziky Smetanka">
+  <meta name="twitter:card" content="summary">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png">
@@ -13,19 +27,28 @@
     :root {
       --main-color: #1B2E67; /* barva loga */
       --bg-color: #faf9f8;
+      --surface-color: #fff;
+      --notice-bg: #f1f4fa;
       --text-color: #222;
+      --muted-color: #555;
+      --border-color: #e2e6ef;
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-color);
       color: var(--text-color);
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      line-height: 1.7;
     }
 
     /* ====== HLAVIČKA S LOGEM ====== */
@@ -34,50 +57,120 @@
       color: #fff;
       text-align: center;
       padding: 2rem 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
+
     header img {
       width: 60px;
       height: auto;
       border-radius: 8px;
     }
+
     header h1 {
       font-size: 2rem;
-      letter-spacing: 0.5px;
-    }
-    header p {
-      width: 100%;
-      margin-top: 0.3rem;
-      opacity: 0.9;
-      font-size: 1rem;
+      line-height: 1.25;
+      letter-spacing: 0.3px;
     }
 
+    /* ====== HLAVNÍ OBSAH ====== */
     main {
-      flex: 1;
+      width: calc(100% - 2rem);
       max-width: 750px;
       margin: 2.5rem auto;
-      background: #fff;
+      background: var(--surface-color);
       border-radius: var(--radius);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       padding: 2.5rem 2rem;
-      line-height: 1.7;
+    }
+
+    .notice {
+      background: var(--notice-bg);
+      border-left: 4px solid var(--main-color);
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 0.96rem;
+    }
+
+    section + section {
+      margin-top: 2.25rem;
     }
 
     h2 {
       color: var(--main-color);
       border-bottom: 2px solid var(--main-color);
-      padding-bottom: 0.3rem;
-      margin-top: 2rem;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+      font-size: 1.35rem;
+      text-align: center;
     }
 
     p, address {
-      margin: 0.5rem 0 1rem;
       text-align: center;
+      margin-bottom: 0.9rem;
+    }
+
+    p:last-child,
+    address:last-child {
+      margin-bottom: 0;
+    }
+
+    address {
+      font-style: normal;
+    }
+
+    /* ====== TLAČÍTKA NA SOCIÁLNÍ SÍTĚ ====== */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--main-color);
+      border-radius: 999px;
+      color: var(--main-color);
+      background: var(--surface-color);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .social-btn:hover {
+      background: var(--main-color);
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .contact-secondary {
+      border-top: 1px solid var(--border-color);
+      max-width: 420px;
+      margin: 1.25rem auto 0;
+      padding-top: 1.25rem;
+    }
+
+    .official-data p {
+      margin-bottom: 0.35rem;
     }
 
     strong {
@@ -88,24 +181,51 @@
       color: var(--main-color);
       text-decoration: none;
       font-weight: 500;
+      overflow-wrap: anywhere;
     }
+
     a:hover {
       text-decoration: underline;
     }
 
+    a:focus-visible {
+      outline: 2px solid var(--main-color);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .social-btn:focus-visible {
+      border-radius: 999px;
+    }
+
+    /* ====== PATIČKA ====== */
     footer {
+      margin-top: auto;
       text-align: center;
       font-size: 0.9rem;
-      color: #666;
-      padding: 1.5rem;
+      color: var(--muted-color);
+      padding: 1.5rem 1rem;
       background: #f1f1f1;
       border-top: 1px solid #ddd;
     }
 
     @media (max-width: 600px) {
-      main { margin: 1.5rem; padding: 1.5rem; }
-      header h1 { font-size: 1.7rem; }
-      header img { width: 50px; }
+      header {
+        padding: 1.5rem 1rem;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      header img {
+        width: 48px;
+      }
+
+      main {
+        margin: 1.25rem auto;
+        padding: 1.75rem 1.25rem;
+      }
     }
   </style>
 </head>
@@ -113,43 +233,69 @@
 <body>
   <header>
     <img src="favicon.png" alt="Logo Cimbálové muziky Smetanka">
-    <div>
-      <h1>Cimbálová muzika Smetanka, z. s.</h1>
-    </div>
+    <h1>Cimbálová muzika Smetanka, z.&nbsp;s.</h1>
   </header>
 
   <main>
-    <section>
-      <h2>Webové stránky</h2>
-      <p>Tato podoba webových stránek není finální, usilovně na tom pracujeme.</p>
-    </section>
-    
-    <section>
-      <h2>O nás</h2>
-      <p>Jsme cimbálka z Brna, ale věnujeme se folkloru napříč regiony jak Česka, tak sousedního Slovenska a taky Balkánu. Hrajeme spolu přes 10 let a máme za sebou spoustu úspešných soutěží a přehlídek. Od léta 2024 doprovázíme TS Hradišťan.</p>
-      <p>Rádi Vám zahrajeme!😊</p>
+    <p class="notice">
+      Tato podoba webových stránek zatím není finální, na&nbsp;nové usilovně pracujeme.
+    </p>
+
+    <section id="o-nas">
+      <h2>O&nbsp;nás</h2>
+      <p>Jsme cimbálka z&nbsp;Brna, ale věnujeme se folkloru napříč regiony jak Česka, tak sousedního Slovenska a&nbsp;také Balkánu. Hrajeme spolu přes 10&nbsp;let a&nbsp;máme za&nbsp;sebou spoustu úspěšných soutěží a&nbsp;přehlídek. Od&nbsp;léta 2024 doprovázíme TS&nbsp;Hradišťan.</p>
+      <p>Rádi Vám zahrajeme! <span aria-hidden="true">😊</span></p>
     </section>
 
-    <section>
+    <section id="site">
+      <h2>Sociální sítě</h2>
+      <div class="social-links">
+        <a class="social-btn" href="https://www.instagram.com/cmsmetanka/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          Instagram
+        </a>
+
+        <a class="social-btn" href="https://www.facebook.com/cmsmetanka" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M15 8h2.5V4.5H15c-2.76 0-5 2.24-5 5V12H7v3.5h3V21h3.5v-5.5h3l.5-3.5h-3.5V9.5c0-.83.67-1.5 1.5-1.5z"></path>
+          </svg>
+          Facebook
+        </a>
+      </div>
+    </section>
+
+    <section id="kontakt">
       <h2>Kontakt</h2>
       <address>
-        📧 E-mail: <a href="mailto:info@cmsmetanka.cz">info@cmsmetanka.cz</a><br>
-        📞 Telefon: <a href="tel:+420731543969">+420 731 543 969</a><br>
-        🌐 Web: <a href="https://cmsmetanka.cz">www.cmsmetanka.cz</a>
+        <span aria-hidden="true">📧</span> E-mail: <a href="mailto:info@cmsmetanka.cz">info@cmsmetanka.cz</a><br>
+        <span aria-hidden="true">📞</span> Telefon: <a href="tel:+420731543969">+420&nbsp;731&nbsp;543&nbsp;969</a><br>
+        <span aria-hidden="true">🌐</span> Web: <a href="https://cmsmetanka.cz">cmsmetanka.cz</a>
+      </address>
+      <address class="contact-secondary">
+        <strong>Správa sociálních sítí a&nbsp;Spotify:</strong><br>
+        Natálie Marková<br>
+        <span aria-hidden="true">📧</span> E-mail: <a href="mailto:natalie.markova@cmsmetanka.cz">natalie.markova@cmsmetanka.cz</a>
       </address>
     </section>
 
-    <section>
+    <section id="oficialni-udaje" class="official-data">
       <h2>Oficiální údaje</h2>
-      <p><strong>Název:</strong> Cimbálová muzika Smetanka, z. s.</p>
+      <p><strong>Název:</strong> Cimbálová muzika Smetanka, z.&nbsp;s.</p>
       <p><strong>IČO:</strong> 23695960</p>
-      <p><strong>Sídlo:</strong> Sochorova 3178/21, 616 00 Brno</p>
+      <p><strong>Sídlo:</strong> Sochorova 3178/21, 616&nbsp;00 Brno</p>
     </section>
-
   </main>
 
   <footer>
-    © 2026 Cimbálová muzika Smetanka, z. s.
+    © <span id="rok">2026</span> Cimbálová muzika Smetanka, z.&nbsp;s.
   </footer>
+
+  <script>
+    document.getElementById("rok").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
